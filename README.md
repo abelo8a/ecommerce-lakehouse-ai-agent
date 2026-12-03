@@ -1,5 +1,11 @@
 # 🚀 Laboratorio de Ingeniería de Datos e Inteligencia Artificial
 
+![Python](https://shields.io)
+![Pandas](https://shields.io)
+![PySpark](https://shields.io)
+![Databricks](https://shields.io)
+![GenAI](https://shields.io)
+
 Portafolio práctico de proyectos *end-to-end* enfocados en las tecnologías más demandadas del mercado: **Ingeniería de Datos (Python, PySpark, Lakehouse)**, **Machine Learning Aplicado**, **LLMs (RAG)** y **Agentes Autónomos de IA**.
 
 ---
@@ -19,15 +25,15 @@ graph LR
 
 ---
 
-## 📚 Módulos y Progreso
+## 📚 Módulos, Entregables y Enlaces Directos
 
-| Módulo | Enfoque Técnico | Stack Principal | Estado |
-| :--- | :--- | :--- | :--- |
-| **[01. Cimientos de Datos y APIs](./modulo_1_etl_python)** | Consumo de APIs REST, aplanamiento de JSON anidado (*flattening*), limpieza y almacenamiento columnar. | `Python`, `Pandas`, `Requests`, `Parquet` | ✅ Completado |
-| **02. Procesamiento Distribuido y Lakehouse** | Arquitectura Medallion (Bronze, Silver, Gold), reglas de calidad de datos y particionamiento. | `PySpark`, `Databricks`, `Spark SQL`, `Delta Lake` | 🔄 En progreso |
-| **03. Machine Learning Aplicado** | Preparación de variables (*feature engineering*), entrenamiento y evaluación de modelos predictivos de negocio. | `Scikit-Learn`, `Pandas`, `NumPy` | ⏳ Pendiente |
-| **04. LLMs y Sistemas RAG** | Generación Aumentada por Recuperación sobre documentos y reportes empresariales con salidas estructuradas. | `LLMs API`, `Vector DB`, `Embeddings` | ⏳ Pendiente |
-| **05. Desarrollo de Agentes de IA** | Agentes con *Tool Calling* capaces de traducir preguntas de negocio a consultas SQL/PySpark y analizar resultados. | `LangGraph` / `MCP`, `Python`, `PySpark` | ⏳ Pendiente |
+| Módulo | Entregable y Enfoque Técnico | Stack Principal | Accesos Directos | Estado |
+| :--- | :--- | :--- | :--- | :--- |
+| **01. Cimientos de Datos y APIs** | Pipeline ETL de e-commerce, *flattening* de JSON, cálculo de KPIs comerciales y exportación columnar. | `Python`, `Pandas`, `Requests`, `Parquet` | [📄 Docs](./modulo_1_etl_python) • [💻 Notebook](./modulo_1_etl_python/modulo1_etl_ecommerce.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
+| **02. Procesamiento Distribuido** | Arquitectura Medallion (Bronze, Silver, Gold), reglas de calidad y particionamiento en Lakehouse. | `PySpark`, `Databricks`, `Spark SQL`, `Delta Lake` | *En desarrollo* | 🔄 En progreso |
+| **03. Machine Learning Aplicado** | *Feature engineering*, entrenamiento y evaluación de modelos predictivos de negocio. | `Scikit-Learn`, `Pandas`, `NumPy` | *Próximamente* | ⏳ Pendiente |
+| **04. LLMs y Sistemas RAG** | Generación Aumentada por Recuperación sobre reportes empresariales con salidas estructuradas. | `LLMs API`, `Vector DB`, `Embeddings` | *Próximamente* | ⏳ Pendiente |
+| **05. Agentes de IA** | Agentes con *Tool Calling* para traducir preguntas de negocio a consultas SQL/PySpark. | `LangGraph` / `MCP`, `Python`, `PySpark` | *Próximamente* | ⏳ Pendiente |
 
 ---
 
