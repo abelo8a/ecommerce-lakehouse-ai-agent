@@ -31,8 +31,8 @@ graph LR
 | :--- | :--- | :--- | :--- | :--- |
 | **01. Cimientos de Datos y APIs** | Pipeline ETL de e-commerce, *flattening* de JSON, cálculo de KPIs comerciales y exportación columnar. | `Python`, `Pandas`, `Requests`, `Parquet` | [📄 Docs](./modulo_1_etl_python) • [💻 Notebook](./modulo_1_etl_python/modulo1_etl_ecommerce.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
 | **02. Procesamiento Distribuido** | Arquitectura Medallion (Bronze, Silver, Gold), Window Functions, Widgets interactivos y Liquid Clustering. | `PySpark`, `Databricks`, `Spark SQL`, `Delta Lake` | [📄 Docs](./modulo_2_pyspark_lakehouse) • [💻 Notebook](./modulo_2_pyspark_lakehouse) | ✅ Completado |
-| **03. Machine Learning Aplicado** | *Feature engineering*, entrenamiento y evaluación de modelos predictivos de negocio. | `Scikit-Learn`, `Pandas`, `NumPy` | *En desarrollo* | 🔄 En progreso |
-| **04. LLMs y Sistemas RAG** | Generación Aumentada por Recuperación sobre reportes empresariales con salidas estructuradas. | `LLMs API`, `Vector DB`, `Embeddings` | *Próximamente* | ⏳ Pendiente |
+| **03. Machine Learning Aplicado** | Ingesta resiliente (*fallback*), *feature engineering*, clasificación Random Forest (95% accuracy) y serialización. | `Scikit-Learn`, `Pandas`, `NumPy`, `Joblib` | [📄 Docs](./modulo_3_ml_aplicado) • [💻 Notebook](./modulo_3_ml_aplicado/modulo3_ml_clasificacion.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
+| **04. LLMs y Sistemas RAG** | Generación Aumentada por Recuperación sobre reportes empresariales con salidas estructuradas. | `LLMs API`, `Vector DB`, `Embeddings` | *En desarrollo* | 🔄 En progreso |
 | **05. Agentes de IA** | Agentes con *Tool Calling* para traducir preguntas de negocio a consultas SQL/PySpark. | `LangGraph` / `MCP`, `Python`, `PySpark` | *Próximamente* | ⏳ Pendiente |
 
 ---
