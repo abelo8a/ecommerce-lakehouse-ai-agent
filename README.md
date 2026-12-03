@@ -32,12 +32,13 @@ graph LR
 | **01. Cimientos de Datos y APIs** | Pipeline ETL de e-commerce, *flattening* de JSON, cálculo de KPIs comerciales y exportación columnar. | `Python`, `Pandas`, `Requests`, `Parquet` | [📄 Docs](./modulo_1_etl_python) • [💻 Notebook](./modulo_1_etl_python/modulo1_etl_ecommerce.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
 | **02. Procesamiento Distribuido** | Arquitectura Medallion (Bronze, Silver, Gold), Window Functions, Widgets interactivos y Liquid Clustering. | `PySpark`, `Databricks`, `Spark SQL`, `Delta Lake` | [📄 Docs](./modulo_2_pyspark_lakehouse) • [💻 Notebook](./modulo_2_pyspark_lakehouse) | ✅ Completado |
 | **03. Machine Learning Aplicado** | Ingesta resiliente (*fallback*), *feature engineering*, clasificación Random Forest (95% accuracy) y serialización. | `Scikit-Learn`, `Pandas`, `NumPy`, `Joblib` | [📄 Docs](./modulo_3_ml_aplicado) • [💻 Notebook](./modulo_3_ml_aplicado/modulo3_ml_clasificacion.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
-| **04. LLMs y Sistemas RAG** | Generación Aumentada por Recuperación sobre reportes empresariales con salidas estructuradas. | `LLMs API`, `Vector DB`, `Embeddings` | *En desarrollo* | 🔄 En progreso |
-| **05. Agentes de IA** | Agentes con *Tool Calling* para traducir preguntas de negocio a consultas SQL/PySpark. | `LangGraph` / `MCP`, `Python`, `PySpark` | *Próximamente* | ⏳ Pendiente |
+| **04. LLMs y Sistemas RAG** | Búsqueda semántica con embeddings multilingües, base vectorial ChromaDB y Qwen 2.5 con citas de fuente. | `Hugging Face`, `ChromaDB`, `Qwen 2.5`, `PyTorch` | [📄 Docs](./modulo_4_llms_rag) • [💻 Notebook](./modulo_4_llms_rag/modulo4_rag_ecommerce.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
+| **05. Agentes de IA** | Agente analista con *Tool Calling* capaz de ejecutar consultas SQL/Python y usar modelos de ML. | `Qwen 2.5`, `Tool Calling`, `SQLite` / `Python` | *En desarrollo* | 🔄 En progreso |
 
 ---
 
 ## 🛠️ Entorno de Desarrollo
-* **Procesamiento y Experimentación:** Google Colab & Jupyter Notebook
+* **Procesamiento y Experimentación:** Google Colab (GPU T4) & Jupyter Notebook
 * **Big Data & Lakehouse:** Databricks Community Edition
+* **Modelos y Vector Stores:** Scikit-Learn, Hugging Face Transformers, ChromaDB
 * **Control de Versiones:** Git & GitHub
