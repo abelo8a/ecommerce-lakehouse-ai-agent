@@ -1,4 +1,4 @@
-# 🚀 Laboratorio de Ingeniería de Datos e Inteligencia Artificial
+# 🚀 E-Commerce Lakehouse & AI Agent Pipeline
 
 ![Python](https://shields.io)
 ![Pandas](https://shields.io)
@@ -6,13 +6,13 @@
 ![Databricks](https://shields.io)
 ![GenAI](https://shields.io)
 
-Portafolio práctico de proyectos *end-to-end* enfocados en las tecnologías más demandadas del mercado: **Ingeniería de Datos (Python, PySpark, Lakehouse)**, **Machine Learning Aplicado**, **LLMs (RAG)** y **Agentes Autónomos de IA**.
+Portafolio práctico *end-to-end* que integra **Ingeniería de Datos (Python, PySpark, Lakehouse)**, **Machine Learning Aplicado**, **LLMs (RAG)** y **Agentes Autónomos de IA** sobre un caso de negocio de comercio electrónico.
 
 ---
 
 ## 🏗️ Arquitectura General del Proyecto
 
-El laboratorio sigue un flujo progresivo donde los datos crudos se ingieren, transforman y modelan hasta alimentar sistemas inteligentes capaces de responder preguntas y ejecutar consultas de negocio:
+El flujo cubre todo el ciclo de vida del dato: desde su extracción vía API y modelado en arquitectura Medallion, hasta alimentar modelos predictivos, sistemas de recuperación documental y un agente analista capaz de ejecutar consultas SQL e inferencias automáticamente.
 
 ```mermaid
 graph LR
@@ -33,7 +33,7 @@ graph LR
 | **02. Procesamiento Distribuido** | Arquitectura Medallion (Bronze, Silver, Gold), Window Functions, Widgets interactivos y Liquid Clustering. | `PySpark`, `Databricks`, `Spark SQL`, `Delta Lake` | [📄 Docs](./modulo_2_pyspark_lakehouse) • [💻 Notebook](./modulo_2_pyspark_lakehouse) | ✅ Completado |
 | **03. Machine Learning Aplicado** | Ingesta resiliente (*fallback*), *feature engineering*, clasificación Random Forest (95% accuracy) y serialización. | `Scikit-Learn`, `Pandas`, `NumPy`, `Joblib` | [📄 Docs](./modulo_3_ml_aplicado) • [💻 Notebook](./modulo_3_ml_aplicado/modulo3_ml_clasificacion.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
 | **04. LLMs y Sistemas RAG** | Búsqueda semántica con embeddings multilingües, base vectorial ChromaDB y Qwen 2.5 con citas de fuente. | `Hugging Face`, `ChromaDB`, `Qwen 2.5`, `PyTorch` | [📄 Docs](./modulo_4_llms_rag) • [💻 Notebook](./modulo_4_llms_rag/modulo4_rag_ecommerce.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
-| **05. Agentes de IA** | Agente analista con *Tool Calling* capaz de ejecutar consultas SQL/Python y usar modelos de ML. | `Qwen 2.5`, `Tool Calling`, `SQLite` / `Python` | *En desarrollo* | 🔄 En progreso |
+| **05. Agentes de IA** | Agente analista con *Tool Calling* nativo para ejecutar consultas SQL/Python y modelos predictivos de ML. | `Qwen 2.5`, `Tool Calling`, `SQLite`, `Scikit-Learn` | [📄 Docs](./modulo_5_agentes_ia) • [💻 Notebook](./modulo_5_agentes_ia/modulo5_agente_ia_tools.ipynb) • [![Open In Colab](https://google.com)](https://google.com) | ✅ Completado |
 
 ---
 
