@@ -1,0 +1,140 @@
+# 📐 Catálogo de Medidas DAX (`_Measures`)
+
+Documentación técnica de las fórmulas DAX implementadas en la tabla dedicada `_Measures`, organizadas por carpetas de visualización (*Display Folders*) sobre la tabla `ecommerce_silver`.
+
+---
+
+## 📁 01. Ventas e Ingresos
+
+```dax
+// Facturación total antes de aplicar descuentos comerciales
+Ventas Brutas = 
+SUM(ecommerce_silver[total_bruto])
+
+// Ingreso real facturado tras descontar promociones
+Ingresos Netos = 
+SUM(ecommerce_silver[total_neto])
+
+// Denominador fijo que ignora todos los filtros activos en el reporte
+Ingresos Totales Globales = 
+CALCULATE([Ingresos Netos], ALL(ecommerce_silver))
+
+// Peso porcentual de cada fila frente al total visible bajo los segmentadores seleccionados
+% Participacion Ingresos = 
+DIVIDE(
+    [Ingresos Netos],
+    CALCULATE([Ingresos Netos], ALLSELECTED(ecommerce_silver)),
+    0
+)
+
+// Media de ingresos por producto en todo el catálogo sin importar filtros de producto
+Promedio Ingresos Global Producto = 
+AVERAGEX(
+    ALL(ecommerce_silver[producto]),
+    [Ingresos Netos]
+)
+
+// Brecha monetaria exacta entre un producto y el promedio del catálogo
+Dif vs Promedio Global \$ = 
+[Ingresos Netos] - [Promedio Ingresos Global Producto]
+
+// Desviación porcentual respecto a la media (alimenta formato condicional)
+Var vs Promedio Global % = 
+DIVIDE(
+    [Dif vs Promedio Global \$],
+    [Promedio Ingresos Global Producto],
+    0
+)
+```
+
+---
+
+## 📁 02. Descuentos y Precios
+
+```dax
+// Suma total del ahorro trasladado a los clientes
+Descuentos Otorgados = 
+SUM(ecommerce_silver[ahorro_unitario])
+
+// Tasa real ponderada de descuento aplicado sobre el volumen bruto
+% Descuento sobre Venta Bruta = 
+DIVIDE([Descuentos Otorgados], [Ventas Brutas], 0)
+
+// Promedio simple de los porcentajes de descuento por línea de producto
+Descuento Promedio % = 
+AVERAGE(ecommerce_silver[descuento_pct])
+
+// Precio base promedio de los artículos vendidos
+Precio Unitario Promedio = 
+AVERAGE(ecommerce_silver[precio_unitario])
+```
+
+---
+
+## 📁 03. Ordenes y Volumen
+
+```dax
+// Conteo distinto de carritos o transacciones completadas
+Ordenes Unicas = 
+DISTINCTCOUNT(ecommerce_silver[id_venta])
+
+// Volumen físico total de artículos desplazados
+Unidades Vendidas = 
+SUM(ecommerce_silver[cantidad])
+
+// Gasto neto promedio generado por cada orden de compra
+Ticket Promedio = 
+DIVIDE([Ingresos Netos], [Ordenes Unicas], 0)
+
+// Tamaño promedio de la cesta de compra en cantidad de artículos
+Unidades Promedio por Orden = 
+DIVIDE([Unidades Vendidas], [Ordenes Unicas], 0)
+
+// Benchmark fijo del ticket promedio general de toda la tienda
+Ticket Promedio Global = 
+CALCULATE([Ticket Promedio], ALL(ecommerce_silver))
+
+// Desviación del ticket promedio de un segmento frente al promedio general
+Dif Ticket vs Global \$ = 
+[Ticket Promedio] - [Ticket Promedio Global]
+```
+
+---
+
+## 📁 04. Segmento Ticket Alto
+
+```dax
+// Ingresos provenientes exclusivamente de carritos con importe neto >= \$5,000
+Ingresos Ticket Alto = 
+CALCULATE(
+    [Ingresos Netos],
+    ecommerce_silver[segmento_ticket] = "Alto"
+)
+
+// Proporción de la facturación total que depende de órdenes de alto valor
+% Ingresos Ticket Alto = 
+DIVIDE([Ingresos Ticket Alto], [Ingresos Netos], 0)
+
+// Cantidad total de transacciones clasificadas dentro del segmento de alto valor
+Ordenes Ticket Alto = 
+CALCULATE(
+    [Ordenes Unicas],
+    ecommerce_silver[segmento_ticket] = "Alto"
+)
+```
+
+---
+
+## 📁 05. Rankings
+
+```dax
+// Posición dinámica por producto (1, 2, 3...) sin saltos según ingresos netos
+Ranking Producto = 
+RANKX(
+    ALLSELECTED(ecommerce_silver[producto]),
+    [Ingresos Netos],
+    ,
+    DESC,
+    DENSE
+)
+```
